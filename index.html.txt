@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 3 Years ❤️</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+  font-family: "Arial", sans-serif;
+  text-align: center;
+  padding-top: 60px;
+  overflow: hidden;
+}
+.box {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+h2 {
+  color: #ff4d88;
+}
+input {
+  padding: 12px;
+  width: 80%;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  text-align: center;
+}
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+}
+.yes {
+  background: #ff4d88;
+  color: white;
+}
+.no {
+  background: #ddd;
+  position: absolute;
+}
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  animation: fall 3s linear infinite;
+}
+@keyframes fall {
+  from { top: -10px; }
+  to { top: 100vh; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="box" id="lock">
+  <h2>🔐 Enter Password</h2>
+  <p>Only for my Kiku 💗</p>
+  <input type="password" id="pass" placeholder="Password">
+  <br>
+  <button class="yes" onclick="check()">Unlock ❤️</button>
+</div>
+
+<!-- QUESTIONS -->
+<div class="box" id="main" style="display:none;">
+  <h2 id="question"></h2>
+  <button class="yes" onclick="next()">Yes</button>
+  <button class="no" id="noBtn" onmouseover="move()">No</button>
+</div>
+
+<script>
+const PASSWORD = "kiku3";
+
+let q = [
+"Will you be my little piggy forever? 🐷😜",
+"Will you wear a saree for me again someday? 🥰",
+"You love me more than khichdi, right? 😌🍚",
+"You’re a little more dumb than me… right? 😂❤️",
+"Will you be my cute gay? 😌🫶",
+"Are you bringing flowers for me today? 🌸😉",
+"You’re bringing a rose… no wait—don’t 😏🌹",
+"You do love me, right? 🥹❤️",
+"Confirm again… you REALLY love me? 😌💗",
+"Happy 3 Years My Kiku 🫶<br>Wanna take this to infinite years with me? ♾️❤️"
+];
+
+let i = 0;
+
+function check(){
+  if(document.getElementById("pass").value === PASSWORD){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("question").innerHTML = q[0];
+  } else {
+    alert("Wrong password 😝");
+  }
+}
+
+function next(){
+  i++;
+  if(i < q.length){
+    document.getElementById("question").innerHTML = q[i];
+  } else {
+    celebrate();
+  }
+}
+
+function move(){
+  let btn = document.getElementById("noBtn");
+  btn.style.left = Math.random()*250 + "px";
+  btn.style.top = Math.random()*350 + "px";
+}
+
+function celebrate(){
+  document.body.innerHTML = `
+    <h1>💖 HAPPY 3 YEARS 💖</h1>
+    <h2>My Kiku ♾️</h2>
+    <p>You are my forever, my always, my home ❤️</p>
+  `;
+  for(let j=0;j<100;j++){
+    let c = document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff4d88","#ffc0cb","#ffd1dc"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
